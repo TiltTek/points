@@ -1,8 +1,29 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/points` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.0-alpha - 2026-12-11
+
+### Added
+
+- Holds, after TigerBeetle's two-phase transfers: `Points::hold()` sets points aside under a key, out of the available
+  balance and still in the total; `capture()` spends what is left of the hold on a redemption, `payOut()` pays part of
+  it to a member, `release()` gives what is left back. Each settlement is a movement of its own — the kinds `Held`,
+  `Captured` and `Released`, the account type `Hold` — and the hold's movement is never rewritten.
+- `Points::held()` and `Points::total()`, beside `balance()`, the available balance; `Points::heldUnder()`, what is left
+  of a hold.
+- Points released go back to the lots the hold took them from, newest first, and keep their lifetime: `Lots` remembers
+  what each open hold took, `LotsCheckpoint` keeps it under `holds`, and the expiry forgets the holds captured in full.
+
+### Changed
+
+- `Ledger` gains `held()`, the points an account holds; a ledger of the application implements it.
+- The alias of the `main` branch is `0.3.x-dev`, the minor version these changes open, so that the packages that require
+  0.3 install beside the main branch.
 
 ## 0.2.0-alpha - 2026-11-14
 
