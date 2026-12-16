@@ -6,6 +6,15 @@ All notable changes to `tilttek/points` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.1-alpha - 2026-12-16
+
+### Security
+
+- A capped earning rule gives nothing for an activity the journal wrote more than five minutes after the end of the
+  period it is dated in: a client that set its gesture back to a day whose cap it had not used no longer collects that
+  cap. The period stays the one of the declared moment; the leeway is `PointsProjection`'s new last argument,
+  `$lateness`, and a deduction still takes its points (audit T-60).
+
 ## 0.4.0-alpha - 2026-12-15
 
 ### Added

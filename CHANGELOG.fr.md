@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=03a8094cbc3012aa3178ceafc50898ae4bec4a28f6d1d9a3d799ce874572466d -->
+<!-- phil-dev source-sha256=191c5ef70b6970b36b6f81b5b04780beb368cd6f97bba480225f13474c7d45fc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,15 @@
 Tous les changements notables de `tilttek/points` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.1-alpha - 2026-12-16
+
+### Sécurité
+
+- Une règle de gain plafonnée ne donne rien pour une activité que le journal a écrite plus de cinq minutes après la
+  fin de la période où elle est datée : un client qui a reculé son geste à un jour dont il n'avait pas usé le plafond
+  ne récolte plus ce plafond. La période reste celle du moment déclaré ; la marge est le nouveau dernier argument de
+  `PointsProjection`, `$lateness`, et une déduction prend toujours ses points (audit T-60).
 
 ## 0.4.0-alpha - 2026-12-15
 
