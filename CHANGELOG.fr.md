@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e12ad27af4b60e572ef2463881039b1ab0f4d0db7b3b897372ea80fd2103bc10 -->
+<!-- phil-dev source-sha256=8818bfc4c37ad4d48cacbf805276a9cb342419ee5b18b4e7ac2c66f6fac460b0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `tilttek/points` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.3-alpha - 2026-12-29
+
+### Corrigé
+
+- Les points qu'une retenue libérée rend à un crédit expiré en partie expirent à leur tour. La deuxième expiration du
+  crédit était écrite sous la clé de la première : elle était refusée par `MovementConflict`, ou par `LedgerContention`
+  quand les deux montants étaient égaux, et chaque dépense, transfert ou retenue du membre était refusé avec elle. Sa clé
+  est maintenant `#expire-<position>:<empreinte>` ; `Movement::$reverses` nomme le crédit, comme avant. Les comptes déjà
+  bloqués sont libérés par leur prochaine expiration.
+- `Points::expireAll()` s'arrêtait au premier membre dont l'expiration échouait. Elle passe tous les membres, puis lève
+  de nouveau le premier échec.
 
 ## 0.4.2-alpha - 2026-12-26
 
