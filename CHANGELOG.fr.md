@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8818bfc4c37ad4d48cacbf805276a9cb342419ee5b18b4e7ac2c66f6fac460b0 -->
+<!-- phil-dev source-sha256=aea8a944b3ccfa8eb3fde1e3b74c4aa74aa0f2583c47e11b3bd173663d918657 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `tilttek/points` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.4-alpha - 2027-01-01
+
+### Modifié
+
+- La documentation dit quoi faire d'un prix dont le gagnant a changé après une correction : le dire à l'organisateur, et
+  ne le révoquer qu'une fois sa décision prise.
+- Accepte `tilttek/activity` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.
 
 ## 0.4.3-alpha - 2026-12-29
 

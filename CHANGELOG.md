@@ -6,6 +6,14 @@ All notable changes to `tilttek/points` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.4-alpha - 2027-01-01
+
+### Changed
+
+- The documentation says what to do with a prize whose winner changed after a correction: tell the organiser, and revoke
+  it only once they decide.
+- Accepts `tilttek/activity` 0.2, the minor version its main branch opens, as well as 0.1.
+
 ## 0.4.3-alpha - 2026-12-29
 
 ### Fixed
